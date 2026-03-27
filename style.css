@@ -1,0 +1,244 @@
+* {
+    margin: 0; /* Remove todas as margens padrão dos elementos */
+    padding: 0; /* Remove todos os preenchimentos padrão dos elementos */
+    box-sizing: border-box; /* Inclui padding e border na largura/altura total do elemento */
+}
+
+body {
+    background-color: #141414; /* Define a cor de fundo preta escura */
+    color: #ffffff; /* Define a cor do texto como branco */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define a família de fontes */
+    overflow-x: hidden; /* Oculta o overflow horizontal */
+}
+
+main {
+    display: flex; /* Usa flexbox para layout */
+    flex-direction: column; /* Organiza os itens em coluna */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    justify-content: center; /* Centraliza os itens verticalmente */
+    min-height: 100vh; /* Define altura mínima como 100% da viewport */
+    padding: 40px 20px; /* Adiciona preenchimento interno */
+    background: linear-gradient(135deg, #141414 0%, #1a1a1a 100%); /* Fundo com gradiente */
+}
+
+h1 {
+    font-size: 48px; /* Define o tamanho da fonte */
+    margin-bottom: 60px; /* Adiciona margem inferior */
+    font-weight: 700; /* Define o peso da fonte como negrito */
+    letter-spacing: 2px; /* Adiciona espaçamento entre letras */
+    text-align: center; /* Centraliza o texto */
+    color: #ffffff; /* Cor do texto branca */
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* Adiciona sombra ao texto */
+    animation: slideDown 0.8s ease-out; /* Aplica animação de slide-down */
+}
+
+.lista.de.perfis {
+    display: grid; /* Usa grid para layout */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Define colunas responsivas */
+    gap: 30px; /* Espaçamento entre itens */
+    max-width: 1000px; /* Largura máxima */
+    width: 100%; /* Largura total */
+    list-style: none; /* Remove marcadores da lista */
+}
+
+.perfil {
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Itens em coluna */
+    align-items: center; /* Centraliza horizontalmente */
+    gap: 15px; /* Espaçamento entre elementos filhos */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: transform 0.3s ease, filter 0.3s ease; /* Transições suaves */
+}
+
+.perfil:hover {
+    transform: scale(1.1); /* Aumenta o tamanho no hover */
+}
+
+.perfil:hover img {
+    filter: brightness(1.2); /* Aumenta o brilho da imagem */
+    box-shadow: 0 8px 24px rgba(248, 247, 248, 0.966); /* Adiciona sombra */
+}
+
+.perfil img {
+    width: 150px; /* Largura da imagem */
+    height: 150px; /* Altura da imagem */
+    object-fit: cover; /* Ajusta a imagem para cobrir o espaço */
+    border-radius: 8px; /* Bordas arredondadas */
+    border: 3px solid transparent; /* Borda transparente */
+    transition: all 0.3s ease; /* Transição para todas as propriedades */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Sombra padrão */
+}
+
+.perfil p {
+    font-size: 18px; /* Tamanho da fonte */
+    font-weight: 500; /* Peso da fonte */
+    opacity: 0.8; /* Opacidade reduzida */
+    transition: opacity 0.3s ease, color 0.3s ease; /* Transições */
+}
+
+.perfil:hover p {
+    opacity: 1; /* Opacidade total no hover */
+    color: #e4dfdf; /* Cor do texto no hover */
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0; /* Opacidade inicial */
+        transform: translateY(-30px); /* Posição inicial */
+    }
+    to {
+        opacity: 1; /* Opacidade final */
+        transform: translateY(0); /* Posição final */
+    }
+}
+
+/* Estilos para o modo claro */
+.light-mode body {
+    background-color: #ffffff; /* Fundo branco */
+    color: #000000; /* Texto preto */
+}
+
+.light-mode main {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%); /* Gradiente claro */
+}
+
+.light-mode h1 {
+    color: #000000; /* Título preto */
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra ajustada */
+}
+
+.light-mode .profile img {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Sombra mais suave */
+}
+
+.light-mode .profile:hover img {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); /* Sombra no hover */
+}
+
+.light-mode .profile p {
+    color: #000000; /* Texto preto no modo claro */
+}
+
+.light-mode .profile:hover p {
+    color: #333333; /* Cor do texto no hover no modo claro */
+}
+
+.light-mode #theme-toggle {
+    background-color: transparent; /* Fundo transparente */
+    color: #000000; /* Texto preto */
+    border: none; /* Sem borda */
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.light-mode #theme-toggle:hover {
+    background-color: rgba(0, 123, 255, 0.1); /* Fundo azul claro no hover */
+}
+
+#theme-toggle {
+    background-color: transparent; /* Fundo transparente */
+    color: #ffffff; /* Texto branco */
+    border: none; /* Sem borda */
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    position: fixed; /* Posicionamento fixo */
+    top: 20px; /* 20px do topo */
+    right: 20px; /* 20px da direita */
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo branco suave no hover */
+}
+
+#manage-profiles {
+    background-color: transparent; /* Fundo transparente */
+    color: #ffffff; /* Texto branco */
+    border: 2px solid #ffffff; /* Borda branca */
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 40px; /* Espaçamento acima */
+    transition: all 0.3s ease;
+}
+
+#manage-profiles:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo branco suave no hover */
+    color: #e4dfdf; /* Cor do texto no hover */
+}
+
+/* Estilos para o modo claro */
+.light-mode #manage-profiles {
+    color: #000000; /* Texto preto */
+    border-color: #000000; /* Borda preta */
+}
+
+.light-mode #manage-profiles:hover {
+    background-color: rgba(0, 123, 255, 0.1); /* Fundo azul claro no hover */
+    color: #333333; /* Cor do texto no hover */
+}
+    h1 {
+        font-size: 36px; /* Tamanho menor para tablets */
+        margin-bottom: 40px; /* Margem reduzida */
+    }
+
+    .lista-de-perfis {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Colunas menores */
+        gap: 20px; /* Gap reduzido */
+    }
+
+    .profile img {
+        width: 120px; /* Largura menor */
+        height: 120px; /* Altura menor */
+    }
+
+    .profile p {
+        font-size: 16px; /* Fonte menor */
+    }
+
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px; /* Tamanho ainda menor para mobile */
+        margin-bottom: 30px; /* Margem ainda menor */
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* Duas colunas fixas */
+        gap: 15px; /* Gap menor */
+    }
+
+    .profile img {
+        width: 100px; /* Largura pequena */
+        height: 100px; /* Altura pequena */
+    }
+
+    .profile p {
+        font-size: 14px; /* Fonte pequena */
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px; /* Largura máxima maior para telas grandes */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas maiores para desktop */
+        gap: 40px; /* Gap maior */
+    }
+
+    .profile img {
+        width: 200px; /* Largura maior para desktop */
+        height: 200px; /* Altura maior para desktop */
+    }
+
+    .profile p {
+        font-size: 20px; /* Fonte maior para desktop */
+    }
+}
